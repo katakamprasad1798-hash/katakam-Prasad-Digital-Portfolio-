@@ -15,6 +15,19 @@ import {
   Palette,
   Image as ImageIcon,
   Film,
+  Orbit,
+  PenTool,
+  MousePointer2,
+  Wind,
+  Github,
+  LayoutTemplate,
+  Heart,
+  Zap,
+  Blocks,
+  Frame,
+  MessageSquareCode,
+  Box,
+  Hammer,
 } from "lucide-react";
 
 const corePillars = [
@@ -70,20 +83,20 @@ const techTiles = [
 ];
 
 const aiEcosystem = [
-  { name: "Antigravity", role: "Agentic Coding & UI Refinement" },
-  { name: "Claude Design", role: "UI/UX & React Component Synthesis" },
-  { name: "Cursor", role: "AI Code Editor & Multi-File Refactoring" },
-  { name: "Windsurf", role: "AI IDE & Interactive Debugging" },
-  { name: "GitHub Copilot", role: "Inline Code & Boilerplate Assist" },
-  { name: "v0.dev", role: "AI UI Component & Tailwind Generation" },
-  { name: "Lovable.dev", role: "Full-Stack App Vibe Coding" },
-  { name: "Bolt.new", role: "Browser-Based Rapid App Prototyping" },
-  { name: "Builder.io", role: "Visual Headless UI & Design-to-Code" },
-  { name: "Anima", role: "Figma to React & Responsive Export" },
-  { name: "Gemini AI", role: "Architecture & Problem Solving" },
-  { name: "ChatGPT", role: "Workflow Drafting & JS Logic" },
-  { name: "Blackbox", role: "Code Search & Rapid Prototyping" },
-  { name: "Build AI", role: "Rapid UI Scaffolding & Iteration" },
+  { name: "Antigravity", role: "Agentic Coding & UI Refinement", icon: Orbit, color: "#E8724E" },
+  { name: "Claude Design", role: "UI/UX & React Component Synthesis", icon: PenTool, color: "#E07A5F" },
+  { name: "Cursor", role: "AI Code Editor & Multi-File Refactoring", icon: MousePointer2, color: "#EAE2D6" },
+  { name: "Windsurf", role: "AI IDE & Interactive Debugging", icon: Wind, color: "#4E9A88" },
+  { name: "GitHub Copilot", role: "Inline Code & Boilerplate Assist", icon: Github, color: "#A3B8CC" },
+  { name: "v0.dev", role: "AI UI Component & Tailwind Generation", icon: LayoutTemplate, color: "#F5F2EB" },
+  { name: "Lovable.dev", role: "Full-Stack App Vibe Coding", icon: Heart, color: "#E86F7A" },
+  { name: "Bolt.new", role: "Browser-Based Rapid App Prototyping", icon: Zap, color: "#E5A93C" },
+  { name: "Builder.io", role: "Visual Headless UI & Design-to-Code", icon: Blocks, color: "#63B3A1" },
+  { name: "Anima", role: "Figma to React & Responsive Export", icon: Frame, color: "#E8724E" },
+  { name: "Gemini AI", role: "Architecture & Problem Solving", icon: Sparkles, color: "#7AA2F7" },
+  { name: "ChatGPT", role: "Workflow Drafting & JS Logic", icon: MessageSquareCode, color: "#52B788" },
+  { name: "Blackbox", role: "Code Search & Rapid Prototyping", icon: Box, color: "#C48A28" },
+  { name: "Build AI", role: "Rapid UI Scaffolding & Iteration", icon: Hammer, color: "#E88D67" },
 ];
 
 export default function SkillsShowcaseSection() {
@@ -248,20 +261,30 @@ export default function SkillsShowcaseSection() {
           </div>
 
           <div className="relative z-10 mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {aiEcosystem.map((tool) => (
-              <div
-                key={tool.name}
-                className="rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#E8724E]/50 p-4 transition-colors"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-white">{tool.name}</span>
-                  <span className="w-2 h-2 rounded-full bg-[#4E9A88]" />
+            {aiEcosystem.map((tool) => {
+              const Icon = tool.icon;
+              return (
+                <div
+                  key={tool.name}
+                  className="group rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#E8724E]/50 p-4 transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 group-hover:border-[#E8724E]/40 flex items-center justify-center shrink-0 transition-colors">
+                        <Icon className="w-4 h-4" style={{ color: tool.color }} />
+                      </span>
+                      <span className="font-bold text-sm text-white truncate">
+                        {tool.name}
+                      </span>
+                    </div>
+                    <span className="w-2 h-2 rounded-full bg-[#4E9A88] shrink-0" />
+                  </div>
+                  <div className="mt-2.5 text-xs text-[#C5C1B7] leading-relaxed">
+                    {tool.role}
+                  </div>
                 </div>
-                <div className="mt-1 text-xs text-[#C5C1B7] leading-relaxed">
-                  {tool.role}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </motion.div>
       </div>
