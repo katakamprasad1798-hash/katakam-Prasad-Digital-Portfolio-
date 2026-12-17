@@ -19,9 +19,9 @@ import CinematicPosterHero from "./components/CinematicPosterHero";
 import Cinematic3DPortfolio from "./components/Cinematic3DPortfolio";
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
   const [spatialMode, setSpatialMode] = useState(true);
-  const [viewMode, setViewMode] = useState("3d"); // "3d" | "classic"
+  const [viewMode, setViewMode] = useState("classic"); // "classic" (2D main) | "3d"
 
   useEffect(() => {
     const root = document.documentElement;

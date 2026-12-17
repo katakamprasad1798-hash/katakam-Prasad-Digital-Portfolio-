@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
-import { Sun, Moon, Menu, X, ArrowUpRight, Box } from "lucide-react";
+import { Sun, Moon, Menu, X, ArrowUpRight, Box, Film } from "lucide-react";
 
 const navLinks = [
   { id: "universe", label: "Universe" },
@@ -117,8 +117,8 @@ export default function Navbar({ darkMode, setDarkMode, spatialMode, setSpatialM
                 title="Enter Full-Screen 3D Portfolio"
                 className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-[var(--accent-primary)]/45 bg-[var(--accent-primary)]/12 text-[var(--accent-primary)] text-xs font-mono-tech font-semibold hover:bg-[var(--accent-primary)] hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0"
               >
-                <Box className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">3D World</span>
+                <Film className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">3D Reel</span>
               </button>
             )}
 
