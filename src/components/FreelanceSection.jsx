@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { freelanceProjects } from "../data/resumeData";
 import ProjectModal from "./ProjectModal";
+import Tilt3DCard from "./Tilt3DCard";
 
 export default function FreelanceSection() {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -48,16 +49,15 @@ export default function FreelanceSection() {
         {/* Responsive Grid: 1-col Mobile, 2-col Tablet, 4-col Widescreen */}
         <div className="mt-9 sm:mt-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6">
           {freelanceProjects.map((project, idx) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -4 }}
-              onClick={() => setActiveIndex(idx)}
-              className="group cursor-pointer rounded-2xl sm:rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-sm hover:shadow-2xl hover:border-[var(--accent-primary)]/40 transition-[box-shadow,border-color] duration-300 flex flex-col"
-            >
+            <Tilt3DCard key={project.id} maxTilt={7} className="rounded-2xl sm:rounded-3xl">
+              <motion.article
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                onClick={() => setActiveIndex(idx)}
+                className="group cursor-pointer h-full rounded-2xl sm:rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-sm hover:shadow-2xl hover:border-[var(--accent-primary)]/40 transition-[box-shadow,border-color] duration-300 flex flex-col"
+              >
               {/* Showcase Visual */}
               <div className="relative overflow-hidden bg-[var(--bg-elevated)] aspect-[16/10]">
                 <img
@@ -131,7 +131,8 @@ export default function FreelanceSection() {
                   </div>
                 </div>
               </div>
-            </motion.article>
+              </motion.article>
+            </Tilt3DCard>
           ))}
         </div>
       </div>

@@ -16,10 +16,12 @@ import SpatialLabSection from "./components/SpatialLabSection";
 import CinematicIntro from "./components/CinematicIntro";
 import CinematicOverlay from "./components/CinematicOverlay";
 import CinematicPosterHero from "./components/CinematicPosterHero";
+import Cinematic3DPortfolio from "./components/Cinematic3DPortfolio";
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
   const [spatialMode, setSpatialMode] = useState(true);
+  const [viewMode, setViewMode] = useState("3d"); // "3d" | "classic"
 
   useEffect(() => {
     const root = document.documentElement;
@@ -32,31 +34,40 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user" transition={{ ease: [0.22, 1, 0.36, 1] }}>
-      <div className="min-h-screen noise-overlay relative overflow-x-clip">
-        <CinematicIntro />
-        <ParticleBackground />
-        <SpatialMotionLayer enabled={spatialMode} />
-        <CinematicOverlay />
-        <Navbar
+      {viewMode === "3d" ? (
+        <Cinematic3DPortfolio
           darkMode={darkMode}
           setDarkMode={setDarkMode}
-          spatialMode={spatialMode}
-          setSpatialMode={setSpatialMode}
+          onSwitchToClassic={() => setViewMode("classic")}
         />
-        <main className="relative z-10 overflow-x-clip">
-          <CinematicPosterHero />
-          <Hero />
-          <AboutSection />
-          <SpatialLabSection />
-          <ExperienceSection />
-          <SkillsSection />
-          <SkillsShowcaseSection />
-          <ProjectsSection />
-          <FreelanceSection />
-          <ContactSection />
-        </main>
-        <Footer />
-      </div>
+      ) : (
+        <div className="min-h-screen noise-overlay relative overflow-x-clip">
+          <CinematicIntro />
+          <ParticleBackground />
+          <SpatialMotionLayer enabled={spatialMode} />
+          <CinematicOverlay />
+          <Navbar
+            darkMode={darkMode}
+            setDarkMode={setDarkMode}
+            spatialMode={spatialMode}
+            setSpatialMode={setSpatialMode}
+            onEnter3DWorld={() => setViewMode("3d")}
+          />
+          <main className="relative z-10 overflow-x-clip">
+            <CinematicPosterHero />
+            <Hero />
+            <AboutSection />
+            <SpatialLabSection />
+            <ExperienceSection />
+            <SkillsSection />
+            <SkillsShowcaseSection />
+            <ProjectsSection />
+            <FreelanceSection />
+            <ContactSection />
+          </main>
+          <Footer />
+        </div>
+      )}
     </MotionConfig>
   );
 }

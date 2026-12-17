@@ -29,12 +29,12 @@ export default function CinematicIntro() {
           <motion.div
             initial={{ y: 0 }}
             exit={{ y: "-100%", transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] } }}
-            className="absolute inset-x-0 top-0 h-1/2 bg-[#10100E]"
+            className="absolute inset-x-0 top-0 h-1/2 bg-[#05070B]"
           />
           <motion.div
             initial={{ y: 0 }}
             exit={{ y: "100%", transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] } }}
-            className="absolute inset-x-0 bottom-0 h-1/2 bg-[#10100E]"
+            className="absolute inset-x-0 bottom-0 h-1/2 bg-[#05070B]"
           />
 
           {/* Center Title Card */}
@@ -49,7 +49,7 @@ export default function CinematicIntro() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.1 }}
-              className="font-mono-tech text-[10px] sm:text-xs uppercase tracking-[0.35em] text-[#E8724E] mb-3"
+              className="font-mono-tech text-[10px] sm:text-xs uppercase tracking-[0.35em] text-[#E5B869] mb-3"
             >
               Director&apos;s Cut · Portfolio Reel
             </motion.div>
@@ -58,7 +58,7 @@ export default function CinematicIntro() {
               initial={{ opacity: 0, letterSpacing: "0.22em" }}
               animate={{ opacity: 1, letterSpacing: "0.04em" }}
               transition={{ duration: 0.85, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif-editorial italic text-4xl sm:text-6xl md:text-7xl text-[#F5F2EB] font-semibold"
+              className="font-serif-editorial italic text-4xl sm:text-6xl md:text-7xl text-[#F4F1EA] font-semibold"
             >
               Katakam Prasad
             </motion.h1>
@@ -67,7 +67,7 @@ export default function CinematicIntro() {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto mt-4 h-[1px] w-48 sm:w-64 bg-gradient-to-r from-transparent via-[#E8724E] to-transparent origin-center"
+              className="mx-auto mt-4 h-[1px] w-48 sm:w-64 bg-gradient-to-r from-transparent via-[#E5B869] to-transparent origin-center"
             />
 
             <motion.p

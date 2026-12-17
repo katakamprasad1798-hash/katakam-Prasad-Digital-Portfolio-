@@ -4,6 +4,7 @@ import { ArrowUpRight, Layers } from "lucide-react";
 import { projects } from "../data/resumeData";
 import ProjectModal from "./ProjectModal";
 import CinematicShowreel from "./CinematicShowreel";
+import Tilt3DCard from "./Tilt3DCard";
 
 export default function ProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -55,18 +56,21 @@ export default function ProjectsSection() {
           {projects.map((project, idx) => {
             const isFeatured = idx === 0;
             return (
-              <motion.article
+              <Tilt3DCard
                 key={project.id}
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -4 }}
-                onClick={() => setActiveIndex(idx)}
-                className={`group cursor-pointer rounded-2xl sm:rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-sm hover:shadow-2xl hover:border-[var(--accent-primary)]/40 transition-[box-shadow,border-color] duration-300 flex flex-col ${
-                  isFeatured ? "md:col-span-2 xl:col-span-2 lg:grid lg:grid-cols-12" : ""
-                }`}
+                maxTilt={6}
+                className={`rounded-2xl sm:rounded-3xl ${isFeatured ? "md:col-span-2 xl:col-span-2" : ""}`}
               >
+                <motion.article
+                  initial={{ opacity: 0, y: 26 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.55, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`group cursor-pointer h-full rounded-2xl sm:rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-sm hover:shadow-2xl hover:border-[var(--accent-primary)]/40 transition-[box-shadow,border-color] duration-300 flex flex-col ${
+                    isFeatured ? "lg:grid lg:grid-cols-12" : ""
+                  }`}
+                >
                 {/* Project Photography */}
                 <div
                   className={`relative overflow-hidden bg-[var(--bg-elevated)] ${
@@ -146,7 +150,8 @@ export default function ProjectsSection() {
                     </div>
                   </div>
                 </div>
-              </motion.article>
+                </motion.article>
+              </Tilt3DCard>
             );
           })}
         </div>

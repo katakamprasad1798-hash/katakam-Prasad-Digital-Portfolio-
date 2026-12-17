@@ -13,7 +13,7 @@ const navLinks = [
   { id: "contact", label: "Contact" },
 ];
 
-export default function Navbar({ darkMode, setDarkMode, spatialMode, setSpatialMode }) {
+export default function Navbar({ darkMode, setDarkMode, spatialMode, setSpatialMode, onEnter3DWorld }) {
   const [activeSection, setActiveSection] = useState("universe");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -110,6 +110,18 @@ export default function Navbar({ darkMode, setDarkMode, spatialMode, setSpatialM
 
           {/* Actions */}
           <div className="flex items-center gap-2 shrink-0">
+            {onEnter3DWorld && (
+              <button
+                onClick={onEnter3DWorld}
+                aria-label="Enter Full-Screen 3D Portfolio"
+                title="Enter Full-Screen 3D Portfolio"
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-[var(--accent-primary)]/45 bg-[var(--accent-primary)]/12 text-[var(--accent-primary)] text-xs font-mono-tech font-semibold hover:bg-[var(--accent-primary)] hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Box className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">3D World</span>
+              </button>
+            )}
+
             <button
               onClick={() => setSpatialMode((prev) => !prev)}
               aria-label="Toggle AR/VR spatial motion"

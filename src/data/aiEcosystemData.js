@@ -1,0 +1,33 @@
+import {
+  Sparkles,
+  Orbit,
+  PenTool,
+  MousePointer2,
+  Wind,
+  Github,
+  LayoutTemplate,
+  Heart,
+  Zap,
+  Blocks,
+  Frame,
+  MessageSquareCode,
+  Box,
+  Hammer,
+} from "lucide-react";
+
+export const aiEcosystem = [
+  { name: "Antigravity", role: "Agentic Coding & UI Refinement", icon: Orbit, color: "#E8724E" },
+  { name: "Claude Design", role: "UI/UX & React Component Synthesis", icon: PenTool, color: "#E07A5F" },
+  { name: "Cursor", role: "AI Code Editor & Multi-File Refactoring", icon: MousePointer2, color: "#EAE2D6" },
+  { name: "Windsurf", role: "AI IDE & Interactive Debugging", icon: Wind, color: "#4E9A88" },
+  { name: "GitHub Copilot", role: "Inline Code & Boilerplate Assist", icon: Github, color: "#A3B8CC" },
+  { name: "v0.dev", role: "AI UI Component & Tailwind Generation", icon: LayoutTemplate, color: "#F5F2EB" },
+  { name: "Lovable.dev", role: "Full-Stack App Vibe Coding", icon: Heart, color: "#E86F7A" },
+  { name: "Bolt.new", role: "Browser-Based Rapid App Prototyping", icon: Zap, color: "#E5A93C" },
+  { name: "Builder.io", role: "Visual Headless UI & Design-to-Code", icon: Blocks, color: "#63B3A1" },
+  { name: "Anima", role: "Figma to React & Responsive Export", icon: Frame, color: "#E8724E" },
+  { name: "Gemini AI", role: "Architecture & Problem Solving", icon: Sparkles, color: "#7AA2F7" },
+  { name: "ChatGPT", role: "Workflow Drafting & JS Logic", icon: MessageSquareCode, color: "#52B788" },
+  { name: "Blackbox", role: "Code Search & Rapid Prototyping", icon: Box, color: "#C48A28" },
+  { name: "Build AI", role: "Rapid UI Scaffolding & Iteration", icon: Hammer, color: "#E88D67" },
+];
